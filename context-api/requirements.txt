@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+llama-index
+llama-index-llms-gemini
+google-generativeai
+python-dotenv
+python-multipart
+pypdf

@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: polyglot_chromadb
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./chroma_data:/chroma/chroma
+    environment:
+      - IS_PERSISTENT=TRUE
+    networks:
+      - polyglot_net
+
+  context-api:
+    build:
+      context: ./context-api
+      dockerfile: Dockerfile
+    container_name: polyglot_context_api
+    ports:
+      - "8080:80"
+    depends_on:
+      - chromadb
+    environment:
+      - CHROMA_HOST=chromadb
+      - CHROMA_PORT=8000
+    networks:
+      - polyglot_net
+
+networks:
+  polyglot_net:
+    driver: bridge

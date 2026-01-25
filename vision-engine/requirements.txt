@@ -1,0 +1,6 @@
+opencv-python-headless
+reportlab
+google-generativeai
+python-dotenv
+Pillow
+numpy
